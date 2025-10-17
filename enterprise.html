@@ -1,0 +1,1014 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>服务案例 - 支点联动</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+</head>
+<body>
+    <!-- 页面切换加载动画 -->
+    <div class="page-transition-overlay" id="pageTransition">
+        <div class="transition-content transition-type-1">
+            <h2 class="transition-logo">支点联动</h2>
+        </div>
+        <div class="transition-content transition-type-2">
+            <div class="planet-system">
+                <div class="tech-planet">
+                    <div class="planet-ring"></div>
+                    <div class="planet-core">AI</div>
+                </div>
+                <div class="planet-dot dot-1"></div>
+                <div class="planet-dot dot-2"></div>
+                <div class="planet-dot dot-3"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 粒子背景画布 -->
+    <canvas id="particleCanvas" class="particle-canvas"></canvas>
+    
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2 class="logo-text">支点联动</h2>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">首页</a>
+                </li>
+                <li class="nav-item has-dropdown">
+                    <a href="#" class="nav-link" onclick="event.preventDefault()">
+                        关于我们
+                        <span class="dropdown-arrow">▼</span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="about.html">企业简介</a></li>
+                        <li><a href="about.html#news">企业动态</a></li>
+                        <li><a href="about.html#history">发展历程</a></li>
+                        <li><a href="about.html#team">团队成员</a></li>
+                        <li><a href="about.html#culture">企业文化</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item has-dropdown">
+                    <a href="services.html" class="nav-link">
+                        服务项目
+                        <span class="dropdown-arrow">▼</span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="services.html#training">人才培训</a></li>
+                        <li><a href="services.html#private-deployment">私有部署</a></li>
+                        <li><a href="services.html#content-production">内容产出</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="enterprise.html" class="nav-link active">服务案例</a>
+                </li>
+                <li class="nav-item">
+                    <a href="contact.html" class="nav-link">联系我们</a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主要内容 -->
+    <main>
+        <!-- 英雄区域 -->
+        <section class="cases-hero">
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+            <div class="container">
+                <div class="hero-content-center" data-aos="fade-up">
+                    <div class="hero-badge">
+                        <span class="badge-dot"></span>
+                        <span>SUCCESS STORIES</span>
+                    </div>
+                    <h1 class="hero-title-main">
+                        <span class="title-highlight">探索AI无限可能</span>
+                        <span class="title-normal">用技术重新定义创意与效率</span>
+                    </h1>
+                    <p class="hero-desc">深度结合人工智能技术，为企业提供从创意内容到模型定制的全方位解决方案</p>
+                    <div class="scroll-indicator">
+                        <svg class="chevron-icon" viewBox="0 0 24 24" width="40" height="40">
+                            <path d="M7 10l5 5 5-5z" fill="currentColor"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 分类导航 -->
+        <section class="category-nav-wrapper">
+            <div class="container">
+                <nav class="category-nav" data-aos="fade-up">
+                    <button class="category-btn active" data-category="all">
+                        <svg class="category-icon" viewBox="0 0 24 24" width="20" height="20">
+                            <path fill="currentColor" d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                        </svg>
+                        <span class="category-name">全部案例</span>
+                        <span class="category-count">12</span>
+                    </button>
+                    <div class="category-btn-group">
+                        <button class="category-btn" data-category="aigc">
+                            <svg class="category-icon" viewBox="0 0 24 24" width="20" height="20">
+                                <path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                                <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                            </svg>
+                            <span class="category-name">AIGC创意内容</span>
+                            <span class="category-count">6</span>
+                        </button>
+                        <div class="subcategory-dropdown">
+                            <button class="subcategory-btn" data-subcategory="video">
+                                <svg viewBox="0 0 24 24" width="16" height="16">
+                                    <path fill="currentColor" d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/>
+                                </svg>
+                                <span>视频创作</span>
+                            </button>
+                            <button class="subcategory-btn" data-subcategory="image">
+                                <svg viewBox="0 0 24 24" width="16" height="16">
+                                    <path fill="currentColor" d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/>
+                                </svg>
+                                <span>图片设计</span>
+                            </button>
+                    </div>
+                    </div>
+                    <button class="category-btn" data-category="model">
+                        <svg class="category-icon" viewBox="0 0 24 24" width="20" height="20">
+                            <path fill="currentColor" d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/>
+                        </svg>
+                        <span class="category-name">模型定制</span>
+                        <span class="category-count">4</span>
+                    </button>
+                    <button class="category-btn" data-category="training">
+                        <svg class="category-icon" viewBox="0 0 24 24" width="20" height="20">
+                            <path fill="currentColor" d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/>
+                        </svg>
+                        <span class="category-name">人才培训</span>
+                        <span class="category-count">2</span>
+                    </button>
+                </nav>
+            </div>
+        </section>
+
+        <!-- 案例展示区 -->
+        <section class="cases-showcase">
+            <div class="container-wide">
+                <div class="cases-grid" id="casesGrid">
+                    
+                    <!-- AIGC - 视频案例1 -->
+                    <article class="case-card" data-category="aigc" data-subcategory="video" data-aos="fade-up">
+                        <div class="case-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=800&h=600&fit=crop" alt="AI视频创作" class="case-image">
+                            <div class="case-overlay">
+                                <div class="play-icon">
+                                    <svg viewBox="0 0 24 24" width="48" height="48">
+                                        <path fill="currentColor" d="M8 5v14l11-7z"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="case-badges">
+                                <span class="badge badge-primary">AIGC</span>
+                                <span class="badge badge-secondary">视频</span>
+                            </div>
+                        </div>
+                        <div class="case-body">
+                            <h3 class="case-title">AI短视频批量生成</h3>
+                            <p class="case-desc">为某MCN机构开发AI视频生成系统，支持脚本到成片一键生成，日产视频量提升10倍</p>
+                            <div class="case-metrics">
+                                <div class="metric">
+                                    <span class="metric-value">10x</span>
+                                    <span class="metric-label">效率提升</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-value">500+</span>
+                                    <span class="metric-label">日均视频</span>
+                                </div>
+                            </div>
+                            <button class="case-btn" onclick="openCaseModal('aigc-video-1')">
+                                <span>查看详情</span>
+                                <svg width="16" height="16" viewBox="0 0 16 16">
+                                    <path fill="currentColor" d="M8 0l8 8-8 8-1.5-1.5L12 9H0V7h12L6.5 1.5z"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- AIGC - 视频案例2 -->
+                    <article class="case-card" data-category="aigc" data-subcategory="video" data-aos="fade-up" data-aos-delay="100">
+                        <div class="case-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=800&h=600&fit=crop" alt="智能剪辑" class="case-image">
+                            <div class="case-overlay">
+                                <div class="play-icon">
+                                    <svg viewBox="0 0 24 24" width="48" height="48">
+                                        <path fill="currentColor" d="M8 5v14l11-7z"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="case-badges">
+                                <span class="badge badge-primary">AIGC</span>
+                                <span class="badge badge-secondary">视频</span>
+                    </div>
+                        </div>
+                        <div class="case-body">
+                            <h3 class="case-title">智能视频剪辑平台</h3>
+                            <p class="case-desc">AI驱动的视频剪辑工具，自动识别精彩片段、智能配乐、字幕生成，让创作者专注内容</p>
+                            <div class="case-metrics">
+                                <div class="metric">
+                                    <span class="metric-value">80%</span>
+                                    <span class="metric-label">时间节约</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-value">95%</span>
+                                    <span class="metric-label">准确率</span>
+                                </div>
+                            </div>
+                            <button class="case-btn" onclick="openCaseModal('aigc-video-2')">
+                                <span>查看详情</span>
+                                <svg width="16" height="16" viewBox="0 0 16 16">
+                                    <path fill="currentColor" d="M8 0l8 8-8 8-1.5-1.5L12 9H0V7h12L6.5 1.5z"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- AIGC - 图片案例1 (大卡片) -->
+                    <article class="case-card case-card-large" data-category="aigc" data-subcategory="image" data-aos="fade-up" data-aos-delay="200">
+                        <div class="case-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=1200&h=800&fit=crop" alt="AI商品图生成" class="case-image">
+                            <div class="case-overlay"></div>
+                            <div class="case-badges">
+                                <span class="badge badge-primary">AIGC</span>
+                                <span class="badge badge-secondary">图片</span>
+                                <span class="badge badge-featured">精选</span>
+                    </div>
+                        </div>
+                        <div class="case-body">
+                            <h3 class="case-title">电商AI商品图生成系统</h3>
+                            <p class="case-desc">为某头部电商平台打造的AI商品图生成系统，支持换背景、换模特、换场景，大幅降低拍摄成本</p>
+                            <div class="case-metrics">
+                                <div class="metric">
+                                    <span class="metric-value">90%</span>
+                                    <span class="metric-label">成本降低</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-value">1000+</span>
+                                    <span class="metric-label">日均生图</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-value">98%</span>
+                                    <span class="metric-label">质量评分</span>
+                                </div>
+                            </div>
+                            <button class="case-btn" onclick="openCaseModal('aigc-image-1')">
+                                <span>查看详情</span>
+                                <svg width="16" height="16" viewBox="0 0 16 16">
+                                    <path fill="currentColor" d="M8 0l8 8-8 8-1.5-1.5L12 9H0V7h12L6.5 1.5z"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- AIGC - 图片案例2 -->
+                    <article class="case-card" data-category="aigc" data-subcategory="image" data-aos="fade-up">
+                        <div class="case-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1626785774625-ddcddc3445e9?w=800&h=600&fit=crop" alt="品牌视觉设计" class="case-image">
+                            <div class="case-overlay"></div>
+                            <div class="case-badges">
+                                <span class="badge badge-primary">AIGC</span>
+                                <span class="badge badge-secondary">图片</span>
+                    </div>
+                        </div>
+                        <div class="case-body">
+                            <h3 class="case-title">品牌视觉AI设计助手</h3>
+                            <p class="case-desc">辅助设计师快速生成品牌视觉方案，支持Logo、海报、Banner等多场景</p>
+                            <div class="case-metrics">
+                                <div class="metric">
+                                    <span class="metric-value">5x</span>
+                                    <span class="metric-label">创意速度</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-value">200+</span>
+                                    <span class="metric-label">模板库</span>
+                                </div>
+                            </div>
+                            <button class="case-btn" onclick="openCaseModal('aigc-image-2')">
+                                <span>查看详情</span>
+                                <svg width="16" height="16" viewBox="0 0 16 16">
+                                    <path fill="currentColor" d="M8 0l8 8-8 8-1.5-1.5L12 9H0V7h12L6.5 1.5z"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- AIGC - 图片案例3 -->
+                    <article class="case-card" data-category="aigc" data-subcategory="image" data-aos="fade-up" data-aos-delay="100">
+                        <div class="case-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?w=800&h=600&fit=crop" alt="AI产品渲染" class="case-image">
+                            <div class="case-overlay"></div>
+                            <div class="case-badges">
+                                <span class="badge badge-primary">AIGC</span>
+                                <span class="badge badge-secondary">图片</span>
+                                        </div>
+                                    </div>
+                        <div class="case-body">
+                            <h3 class="case-title">产品3D渲染生成</h3>
+                            <p class="case-desc">从产品草图到高质量3D渲染图，AI帮助工业设计师快速呈现设计效果</p>
+                            <div class="case-metrics">
+                                <div class="metric">
+                                    <span class="metric-value">70%</span>
+                                    <span class="metric-label">时间节省</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-value">4K</span>
+                                    <span class="metric-label">输出质量</span>
+                                </div>
+                            </div>
+                            <button class="case-btn" onclick="openCaseModal('aigc-image-3')">
+                                <span>查看详情</span>
+                                <svg width="16" height="16" viewBox="0 0 16 16">
+                                    <path fill="currentColor" d="M8 0l8 8-8 8-1.5-1.5L12 9H0V7h12L6.5 1.5z"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- AIGC - 图片案例4 -->
+                    <article class="case-card" data-category="aigc" data-subcategory="image" data-aos="fade-up" data-aos-delay="200">
+                        <div class="case-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1542744094-3a31f272c490?w=800&h=600&fit=crop" alt="营销素材生成" class="case-image">
+                            <div class="case-overlay"></div>
+                            <div class="case-badges">
+                                <span class="badge badge-primary">AIGC</span>
+                                <span class="badge badge-secondary">图片</span>
+                                        </div>
+                                    </div>
+                        <div class="case-body">
+                            <h3 class="case-title">营销素材AI批量生成</h3>
+                            <p class="case-desc">一键生成多尺寸、多风格的营销素材，满足全渠道投放需求</p>
+                            <div class="case-metrics">
+                                <div class="metric">
+                                    <span class="metric-value">100+</span>
+                                    <span class="metric-label">日均产出</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-value">85%</span>
+                                    <span class="metric-label">成本节约</span>
+                                </div>
+                            </div>
+                            <button class="case-btn" onclick="openCaseModal('aigc-image-4')">
+                                <span>查看详情</span>
+                                <svg width="16" height="16" viewBox="0 0 16 16">
+                                    <path fill="currentColor" d="M8 0l8 8-8 8-1.5-1.5L12 9H0V7h12L6.5 1.5z"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- 模型定制案例1 -->
+                    <article class="case-card" data-category="model" data-aos="fade-up">
+                        <div class="case-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=800&h=600&fit=crop" alt="智能质检" class="case-image">
+                            <div class="case-overlay"></div>
+                            <div class="case-badges">
+                                <span class="badge badge-primary">模型定制</span>
+                                        </div>
+                                    </div>
+                        <div class="case-body">
+                            <h3 class="case-title">工业视觉质检系统</h3>
+                            <p class="case-desc">为制造企业定制AI视觉质检模型，实现自动化缺陷检测，准确率超人工</p>
+                            <div class="case-metrics">
+                                <div class="metric">
+                                    <span class="metric-value">99.8%</span>
+                                    <span class="metric-label">检测准确率</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-value">300%</span>
+                                    <span class="metric-label">效率提升</span>
+                                </div>
+                            </div>
+                            <button class="case-btn" onclick="openCaseModal('model-1')">
+                                <span>查看详情</span>
+                                <svg width="16" height="16" viewBox="0 0 16 16">
+                                    <path fill="currentColor" d="M8 0l8 8-8 8-1.5-1.5L12 9H0V7h12L6.5 1.5z"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- 模型定制案例2 (大卡片) -->
+                    <article class="case-card case-card-large" data-category="model" data-aos="fade-up" data-aos-delay="100">
+                        <div class="case-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1200&h=800&fit=crop" alt="医疗影像" class="case-image">
+                            <div class="case-overlay"></div>
+                            <div class="case-badges">
+                                <span class="badge badge-primary">模型定制</span>
+                                <span class="badge badge-featured">精选</span>
+                                        </div>
+                                    </div>
+                        <div class="case-body">
+                            <h3 class="case-title">医疗影像AI辅助诊断</h3>
+                            <p class="case-desc">针对特定病种定制深度学习模型，辅助医生快速准确诊断，提升医疗服务质量</p>
+                            <div class="case-metrics">
+                                <div class="metric">
+                                    <span class="metric-value">98%</span>
+                                    <span class="metric-label">诊断准确率</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-value">5x</span>
+                                    <span class="metric-label">速度提升</span>
+                                    </div>
+                                <div class="metric">
+                                    <span class="metric-value">50万+</span>
+                                    <span class="metric-label">训练样本</span>
+                                </div>
+                            </div>
+                            <button class="case-btn" onclick="openCaseModal('model-2')">
+                                <span>查看详情</span>
+                                <svg width="16" height="16" viewBox="0 0 16 16">
+                                    <path fill="currentColor" d="M8 0l8 8-8 8-1.5-1.5L12 9H0V7h12L6.5 1.5z"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- 模型定制案例3 -->
+                    <article class="case-card" data-category="model" data-aos="fade-up" data-aos-delay="200">
+                        <div class="case-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=800&h=600&fit=crop" alt="智能客服" class="case-image">
+                            <div class="case-overlay"></div>
+                            <div class="case-badges">
+                                <span class="badge badge-primary">模型定制</span>
+            </div>
+                        </div>
+                        <div class="case-body">
+                            <h3 class="case-title">银行智能客服系统</h3>
+                            <p class="case-desc">基于大语言模型定制的智能客服，理解金融业务，提供7x24专业服务</p>
+                            <div class="case-metrics">
+                                <div class="metric">
+                                    <span class="metric-value">95%</span>
+                                    <span class="metric-label">问题解决率</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-value">70%</span>
+                                    <span class="metric-label">成本降低</span>
+                        </div>
+                    </div>
+                            <button class="case-btn" onclick="openCaseModal('model-3')">
+                                <span>查看详情</span>
+                                <svg width="16" height="16" viewBox="0 0 16 16">
+                                    <path fill="currentColor" d="M8 0l8 8-8 8-1.5-1.5L12 9H0V7h12L6.5 1.5z"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- 模型定制案例4 -->
+                    <article class="case-card" data-category="model" data-aos="fade-up">
+                        <div class="case-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?w=800&h=600&fit=crop" alt="物流优化" class="case-image">
+                            <div class="case-overlay"></div>
+                            <div class="case-badges">
+                                <span class="badge badge-primary">模型定制</span>
+                            </div>
+                        </div>
+                        <div class="case-body">
+                            <h3 class="case-title">智能物流调度系统</h3>
+                            <p class="case-desc">基于强化学习的智能调度算法，实时优化配送路线和资源分配</p>
+                            <div class="case-metrics">
+                                <div class="metric">
+                                    <span class="metric-value">40%</span>
+                                    <span class="metric-label">效率提升</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-value">25%</span>
+                                    <span class="metric-label">成本降低</span>
+                        </div>
+                    </div>
+                            <button class="case-btn" onclick="openCaseModal('model-4')">
+                                <span>查看详情</span>
+                                <svg width="16" height="16" viewBox="0 0 16 16">
+                                    <path fill="currentColor" d="M8 0l8 8-8 8-1.5-1.5L12 9H0V7h12L6.5 1.5z"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- 人才培训案例1 -->
+                    <article class="case-card" data-category="training" data-aos="fade-up">
+                        <div class="case-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=800&h=600&fit=crop" alt="企业培训" class="case-image">
+                            <div class="case-overlay"></div>
+                            <div class="case-badges">
+                                <span class="badge badge-primary">人才培训</span>
+                            </div>
+                        </div>
+                        <div class="case-body">
+                            <h3 class="case-title">企业AI转型培训计划</h3>
+                            <p class="case-desc">为科技公司定制全方位AI培训体系，帮助200+员工掌握AI技能</p>
+                            <div class="case-metrics">
+                                <div class="metric">
+                                    <span class="metric-value">200+</span>
+                                    <span class="metric-label">培训人数</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-value">100%</span>
+                                    <span class="metric-label">通过率</span>
+                        </div>
+                    </div>
+                            <button class="case-btn" onclick="openCaseModal('training-1')">
+                                <span>查看详情</span>
+                                <svg width="16" height="16" viewBox="0 0 16 16">
+                                    <path fill="currentColor" d="M8 0l8 8-8 8-1.5-1.5L12 9H0V7h12L6.5 1.5z"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- 人才培训案例2 -->
+                    <article class="case-card" data-category="training" data-aos="fade-up" data-aos-delay="100">
+                        <div class="case-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&h=600&fit=crop" alt="高校合作" class="case-image">
+                            <div class="case-overlay"></div>
+                            <div class="case-badges">
+                                <span class="badge badge-primary">人才培训</span>
+                            </div>
+                        </div>
+                        <div class="case-body">
+                            <h3 class="case-title">高校AI人才联合培养</h3>
+                            <p class="case-desc">与985高校合作，打造产学研一体化AI人才培养模式</p>
+                            <div class="case-metrics">
+                                <div class="metric">
+                                    <span class="metric-value">500+</span>
+                                    <span class="metric-label">学生受益</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-value">90%</span>
+                                    <span class="metric-label">就业率</span>
+                    </div>
+                        </div>
+                            <button class="case-btn" onclick="openCaseModal('training-2')">
+                                <span>查看详情</span>
+                                <svg width="16" height="16" viewBox="0 0 16 16">
+                                    <path fill="currentColor" d="M8 0l8 8-8 8-1.5-1.5L12 9H0V7h12L6.5 1.5z"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 合作伙伴 -->
+        <section class="partners-section">
+            <div class="container">
+                <div class="section-header" data-aos="fade-up">
+                    <h2 class="section-title-main">战略合作伙伴</h2>
+                    <p class="section-subtitle">携手行业领军企业，共创AI未来</p>
+                </div>
+
+                <div class="partners-marquee" data-aos="fade-up" data-aos-delay="200">
+                    <div class="marquee-track">
+                        <div class="partner-card">
+                            <img src="https://via.placeholder.com/200x80/8B5CF6/FFFFFF?text=Partner+A" alt="合作伙伴A">
+                        </div>
+                        <div class="partner-card">
+                            <img src="https://via.placeholder.com/200x80/06B6D4/FFFFFF?text=Partner+B" alt="合作伙伴B">
+                    </div>
+                        <div class="partner-card">
+                            <img src="https://via.placeholder.com/200x80/8B5CF6/FFFFFF?text=Partner+C" alt="合作伙伴C">
+                    </div>
+                        <div class="partner-card">
+                            <img src="https://via.placeholder.com/200x80/06B6D4/FFFFFF?text=Partner+D" alt="合作伙伴D">
+                    </div>
+                        <div class="partner-card">
+                            <img src="https://via.placeholder.com/200x80/8B5CF6/FFFFFF?text=Partner+E" alt="合作伙伴E">
+                    </div>
+                        <div class="partner-card">
+                            <img src="https://via.placeholder.com/200x80/06B6D4/FFFFFF?text=Partner+F" alt="合作伙伴F">
+                    </div>
+                        <!-- 重复以实现无缝滚动 -->
+                        <div class="partner-card">
+                            <img src="https://via.placeholder.com/200x80/8B5CF6/FFFFFF?text=Partner+A" alt="合作伙伴A">
+                    </div>
+                        <div class="partner-card">
+                            <img src="https://via.placeholder.com/200x80/06B6D4/FFFFFF?text=Partner+B" alt="合作伙伴B">
+                </div>
+                        <div class="partner-card">
+                            <img src="https://via.placeholder.com/200x80/8B5CF6/FFFFFF?text=Partner+C" alt="合作伙伴C">
+            </div>
+                        <div class="partner-card">
+                            <img src="https://via.placeholder.com/200x80/06B6D4/FFFFFF?text=Partner+D" alt="合作伙伴D">
+                    </div>
+                        <div class="partner-card">
+                            <img src="https://via.placeholder.com/200x80/8B5CF6/FFFFFF?text=Partner+E" alt="合作伙伴E">
+                        </div>
+                        <div class="partner-card">
+                            <img src="https://via.placeholder.com/200x80/06B6D4/FFFFFF?text=Partner+F" alt="合作伙伴F">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="partners-cta" data-aos="fade-up" data-aos-delay="400">
+                    <h3>成为我们的合作伙伴</h3>
+                    <p>共同探索AI技术的无限可能，携手创造商业价值</p>
+                    <a href="contact.html" class="cta-button">
+                        <span>立即咨询</span>
+                        <svg width="20" height="20" viewBox="0 0 20 20">
+                            <path fill="currentColor" d="M10 0l10 10-10 10-2-2 6-6H0v-4h14l-6-6z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 案例详情模态框 -->
+    <div class="case-modal" id="caseModal">
+        <div class="modal-backdrop" onclick="closeCaseModal()"></div>
+        <div class="modal-wrapper">
+            <button class="modal-close" onclick="closeCaseModal()">
+                <svg width="24" height="24" viewBox="0 0 24 24">
+                    <path fill="currentColor" d="M19 6.4L17.6 5 12 10.6 6.4 5 5 6.4l5.6 5.6L5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6z"/>
+                </svg>
+            </button>
+            <div class="modal-body" id="modalBody">
+                <!-- 动态加载内容 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>支点联动</h3>
+                    <p>智见未来，联动万象</p>
+                </div>
+                <div class="footer-section">
+                    <h4>快速链接</h4>
+                    <ul>
+                        <li><a href="about.html">关于我们</a></li>
+                        <li><a href="services.html">服务项目</a></li>
+                        <li><a href="enterprise.html">服务案例</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>联系方式</h4>
+                    <p>电话：400-123-4567</p>
+                    <p>邮箱：info@zhidianliandong.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 支点联动科技有限公司. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // 初始化AOS动画库
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100
+        });
+
+        // 粒子背景动画
+        const canvas = document.getElementById('particleCanvas');
+        if (canvas) {
+            const ctx = canvas.getContext('2d');
+            
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = document.documentElement.scrollHeight;
+            }
+            resizeCanvas();
+            
+            const particles = [];
+            const particleCount = 60;
+            
+            class Particle {
+                constructor() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    this.vx = (Math.random() - 0.5) * 0.5;
+                    this.vy = (Math.random() - 0.5) * 0.5;
+                    this.radius = Math.random() * 2 + 1;
+                }
+                
+                update() {
+                    this.x += this.vx;
+                    this.y += this.vy;
+                    
+                    if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+                    if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+                }
+                
+                draw() {
+                    ctx.fillStyle = 'rgba(139, 92, 246, 0.3)';
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+            
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+            
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                particles.forEach(particle => {
+                    particle.update();
+                    particle.draw();
+                });
+                
+                // 绘制连线
+                particles.forEach((p1, i) => {
+                    particles.slice(i + 1).forEach(p2 => {
+                        const dx = p1.x - p2.x;
+                        const dy = p1.y - p2.y;
+                        const distance = Math.sqrt(dx * dx + dy * dy);
+                        
+                        if (distance < 150) {
+                            ctx.strokeStyle = `rgba(139, 92, 246, ${0.15 * (1 - distance / 150)})`;
+                            ctx.lineWidth = 0.5;
+                            ctx.beginPath();
+                            ctx.moveTo(p1.x, p1.y);
+                            ctx.lineTo(p2.x, p2.y);
+                            ctx.stroke();
+                        }
+                    });
+                });
+                
+                requestAnimationFrame(animate);
+            }
+            
+            animate();
+            
+            window.addEventListener('resize', resizeCanvas);
+        }
+
+        // 分类筛选功能 - 改进版本
+        const categoryBtns = document.querySelectorAll('.category-btn');
+        const subcategoryBtns = document.querySelectorAll('.subcategory-btn');
+        const caseCards = document.querySelectorAll('.case-card');
+        const categoryBtnGroup = document.querySelector('.category-btn-group');
+        const subcategoryDropdown = document.querySelector('.subcategory-dropdown');
+        
+        let currentCategory = 'all';
+        let currentSubcategory = null;
+        let dropdownTimeout = null;
+        
+        // 改进的下拉菜单显示/隐藏逻辑
+        if (categoryBtnGroup && subcategoryDropdown) {
+            categoryBtnGroup.addEventListener('mouseenter', function() {
+                clearTimeout(dropdownTimeout);
+                subcategoryDropdown.classList.add('show');
+            });
+            
+            categoryBtnGroup.addEventListener('mouseleave', function() {
+                dropdownTimeout = setTimeout(() => {
+                    subcategoryDropdown.classList.remove('show');
+                }, 200);
+            });
+            
+            subcategoryDropdown.addEventListener('mouseenter', function() {
+                clearTimeout(dropdownTimeout);
+                subcategoryDropdown.classList.add('show');
+            });
+            
+            subcategoryDropdown.addEventListener('mouseleave', function() {
+                dropdownTimeout = setTimeout(() => {
+                    subcategoryDropdown.classList.remove('show');
+                }, 200);
+            });
+        }
+        
+        categoryBtns.forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                const category = this.dataset.category;
+                
+                // 如果是AIGC按钮，切换下拉菜单
+                if (category === 'aigc') {
+                    e.stopPropagation();
+                    subcategoryDropdown.classList.toggle('show');
+                    return;
+                }
+                
+                // 更新按钮状态
+                categoryBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                // 重置子分类
+                currentSubcategory = null;
+                subcategoryBtns.forEach(b => b.classList.remove('active'));
+                
+                currentCategory = category;
+                filterCases();
+                
+                // 隐藏下拉菜单
+                if (subcategoryDropdown) {
+                    subcategoryDropdown.classList.remove('show');
+                }
+            });
+        });
+        
+        subcategoryBtns.forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const subcategory = this.dataset.subcategory;
+                
+                // 如果点击已激活的子分类，则取消选择
+                if (this.classList.contains('active')) {
+                    this.classList.remove('active');
+                    currentSubcategory = null;
+                } else {
+                    // 更新子分类按钮状态
+                    subcategoryBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    currentSubcategory = subcategory;
+                    
+                    // 同时激活父分类
+                    const parentBtn = document.querySelector('.category-btn[data-category="aigc"]');
+                    categoryBtns.forEach(b => b.classList.remove('active'));
+                    parentBtn.classList.add('active');
+                    currentCategory = 'aigc';
+                }
+                
+                filterCases();
+                
+                // 延迟隐藏下拉菜单
+                setTimeout(() => {
+                    if (subcategoryDropdown) {
+                        subcategoryDropdown.classList.remove('show');
+                    }
+                }, 300);
+            });
+        });
+        
+        function filterCases() {
+            let visibleCount = 0;
+            
+            caseCards.forEach((card) => {
+                const cardCategory = card.dataset.category;
+                const cardSubcategory = card.dataset.subcategory;
+                
+                let shouldShow = false;
+                
+                if (currentCategory === 'all') {
+                    shouldShow = true;
+                } else if (currentSubcategory) {
+                    shouldShow = cardCategory === currentCategory && cardSubcategory === currentSubcategory;
+                } else {
+                    shouldShow = cardCategory === currentCategory;
+                }
+                
+                if (shouldShow) {
+                    card.classList.remove('hidden');
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, visibleCount * 50);
+                    
+                    visibleCount++;
+                } else {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    
+                    setTimeout(() => {
+                        card.classList.add('hidden');
+                    }, 400);
+                }
+            });
+        }
+
+        // 打开案例详情模态框
+        function openCaseModal(caseId) {
+            const modal = document.getElementById('caseModal');
+            const modalBody = document.getElementById('modalBody');
+            
+            // 根据案例ID加载对应内容
+            const caseData = getCaseData(caseId);
+            
+            modalBody.innerHTML = `
+                <div class="modal-hero-image">
+                    <img src="${caseData.image}" alt="${caseData.title}">
+                </div>
+                <div class="modal-content-wrapper">
+                    <div class="modal-header">
+                        <h2>${caseData.title}</h2>
+                        <div class="modal-badges">
+                            ${caseData.badges.map(badge => `<span class="badge badge-primary">${badge}</span>`).join('')}
+                        </div>
+                    </div>
+                    <div class="modal-description">
+                        <h3>项目概述</h3>
+                        <p>${caseData.description}</p>
+                    </div>
+                    <div class="modal-results">
+                        <h3>项目成果</h3>
+                        <div class="results-grid">
+                            ${caseData.results.map(result => `
+                                <div class="result-item">
+                                    <div class="result-value">${result.value}</div>
+                                    <div class="result-label">${result.label}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                    <div class="modal-tech">
+                        <h3>技术方案</h3>
+                        <p>${caseData.tech}</p>
+                    </div>
+                </div>
+            `;
+            
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // 关闭模态框
+        function closeCaseModal() {
+            const modal = document.getElementById('caseModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // 获取案例数据（示例数据）
+        function getCaseData(caseId) {
+            const caseDatabase = {
+                'aigc-video-1': {
+                    title: 'AI短视频批量生成',
+                    image: 'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=1200&h=600&fit=crop',
+                    badges: ['AIGC', '视频'],
+                    description: '为某头部MCN机构开发的AI视频生成系统，实现从文字脚本到完整视频的全自动化生产流程。系统集成了文本理解、图像生成、语音合成、智能剪辑等多项AI技术，大幅提升视频创作效率。',
+                    results: [
+                        { value: '10x', label: '效率提升' },
+                        { value: '500+', label: '日均产出' },
+                        { value: '90%', label: '客户满意度' }
+                    ],
+                    tech: '采用最新的Stable Diffusion视频生成技术，结合自研的智能剪辑算法，实现高质量视频的快速生成。系统支持多种视频风格和尺寸，满足不同平台的发布需求。'
+                },
+                'aigc-video-2': {
+                    title: '智能视频剪辑平台',
+                    image: 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=1200&h=600&fit=crop',
+                    badges: ['AIGC', '视频'],
+                    description: 'AI驱动的专业视频剪辑工具，通过深度学习自动识别视频中的精彩片段、人物表情、场景变化等关键信息，智能生成剪辑方案。',
+                    results: [
+                        { value: '80%', label: '时间节约' },
+                        { value: '95%', label: '准确率' },
+                        { value: '1000+', label: '活跃用户' }
+                    ],
+                    tech: '基于计算机视觉和自然语言处理技术，实现视频内容理解、自动配乐、智能字幕生成等功能。支持多轨道编辑和实时预览。'
+                },
+                'aigc-image-1': {
+                    title: '电商AI商品图生成系统',
+                    image: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?w=1200&h=600&fit=crop',
+                    badges: ['AIGC', '图片', '精选'],
+                    description: '为头部电商平台打造的AI商品图生成系统，支持商品抠图、背景替换、模特替换、场景迁移等功能，大幅降低电商拍摄成本。',
+                    results: [
+                        { value: '90%', label: '成本降低' },
+                        { value: '1000+', label: '日均生图' },
+                        { value: '98%', label: '质量评分' }
+                    ],
+                    tech: '采用先进的图像分割和生成对抗网络技术，确保生成图片的真实性和一致性。系统支持批量处理和自定义风格。'
+                }
+            };
+            
+            return caseDatabase[caseId] || {
+                title: '案例详情',
+                image: 'https://images.unsplash.com/photo-1557804506-669a67965ba0?w=1200&h=600&fit=crop',
+                badges: ['AI'],
+                description: '详细案例介绍...',
+                results: [
+                    { value: '100%', label: '成功率' }
+                ],
+                tech: '技术方案详情...'
+            };
+        }
+
+        // 键盘ESC关闭模态框
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeCaseModal();
+            }
+        });
+    </script>
+</body>
+</html> 

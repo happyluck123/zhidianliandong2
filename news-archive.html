@@ -1,0 +1,320 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>过往动态 - 支点联动</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body>
+    <!-- 页面切换加载动画 -->
+    <div class="page-transition-overlay" id="pageTransition">
+        <div class="transition-content transition-type-1">
+            <h2 class="transition-logo">支点联动</h2>
+        </div>
+        <div class="transition-content transition-type-2">
+            <div class="planet-system">
+                <div class="tech-planet">
+                    <div class="planet-ring"></div>
+                    <div class="planet-core">AI</div>
+                </div>
+                <div class="planet-dot dot-1"></div>
+                <div class="planet-dot dot-2"></div>
+                <div class="planet-dot dot-3"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2 class="logo-text">支点联动</h2>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">首页</a>
+                </li>
+                <li class="nav-item has-dropdown">
+                    <a href="#" class="nav-link active" onclick="event.preventDefault()">
+                        关于我们
+                        <span class="dropdown-arrow">▼</span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="about.html">企业简介</a></li>
+                        <li><a href="about.html#news">企业动态</a></li>
+                        <li><a href="about.html#history">发展历程</a></li>
+                        <li><a href="about.html#team">团队成员</a></li>
+                        <li><a href="about.html#culture">企业文化</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item has-dropdown">
+                    <a href="services.html" class="nav-link">
+                        服务项目
+                        <span class="dropdown-arrow">▼</span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="services.html#training">人才培训</a></li>
+                        <li><a href="services.html#private-deployment">私有部署</a></li>
+                        <li><a href="services.html#content-production">内容产出</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="enterprise.html" class="nav-link">服务案例</a>
+                </li>
+                <li class="nav-item">
+                    <a href="contact.html" class="nav-link">联系我们</a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 页面头部 -->
+    <section class="archive-hero">
+        <div class="container">
+            <div class="archive-hero-content" data-aos="fade-up">
+                <h1 class="archive-title">过往动态</h1>
+                <p class="archive-subtitle">回顾我们一路走来的精彩时刻</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 动态切换按钮 -->
+    <section class="archive-toggle-section">
+        <div class="container">
+            <div class="news-toggle-wrapper-premium" data-aos="fade-up">
+                <div class="toggle-slider"></div>
+                <button class="news-toggle-btn-premium" data-type="latest" onclick="window.location.href='about.html#news'">
+                    <span class="toggle-icon-premium">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                        </svg>
+                        <span class="icon-glow"></span>
+                    </span>
+                    <span class="toggle-text-premium">最新动态</span>
+                    <span class="toggle-badge">LIVE</span>
+                </button>
+                <button class="news-toggle-btn-premium active" data-type="archive">
+                    <span class="toggle-icon-premium">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                            <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                            <line x1="12" y1="22.08" x2="12" y2="12"/>
+                        </svg>
+                        <span class="icon-glow"></span>
+                    </span>
+                    <span class="toggle-text-premium">过往动态</span>
+                    <span class="toggle-badge">ARCHIVE</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 过往动态网格 -->
+    <section class="archive-grid-section">
+        <div class="container">
+            <div class="archive-grid">
+                <!-- 动态卡片 1 -->
+                <div class="archive-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="archive-card-header">
+                        <span class="archive-date">2024-03-10</span>
+                        <span class="archive-badge">活动</span>
+                    </div>
+                    <h3 class="archive-card-title">企业动态标题八</h3>
+                    <p class="archive-card-desc">这里是动态内容的简要描述，展示企业的重要活动和里程碑事件...</p>
+                    <div class="archive-card-footer">
+                        <button class="archive-read-btn">阅读更多 →</button>
+                    </div>
+                </div>
+
+                <!-- 动态卡片 2 -->
+                <div class="archive-card" data-aos="fade-up" data-aos-delay="150">
+                    <div class="archive-card-header">
+                        <span class="archive-date">2024-04-15</span>
+                        <span class="archive-badge">新闻</span>
+                    </div>
+                    <h3 class="archive-card-title">企业动态标题七</h3>
+                    <p class="archive-card-desc">这里是动态内容的简要描述，展示企业的重要活动和里程碑事件...</p>
+                    <div class="archive-card-footer">
+                        <button class="archive-read-btn">阅读更多 →</button>
+                    </div>
+                </div>
+
+                <!-- 动态卡片 3 -->
+                <div class="archive-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="archive-card-header">
+                        <span class="archive-date">2024-05-20</span>
+                        <span class="archive-badge">公告</span>
+                    </div>
+                    <h3 class="archive-card-title">企业动态标题六</h3>
+                    <p class="archive-card-desc">这里是动态内容的简要描述，展示企业的重要活动和里程碑事件...</p>
+                    <div class="archive-card-footer">
+                        <button class="archive-read-btn">阅读更多 →</button>
+                    </div>
+                </div>
+
+                <!-- 动态卡片 4 -->
+                <div class="archive-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="archive-card-header">
+                        <span class="archive-date">2024-06-05</span>
+                        <span class="archive-badge">活动</span>
+                    </div>
+                    <h3 class="archive-card-title">企业动态标题五</h3>
+                    <p class="archive-card-desc">这里是动态内容的简要描述，展示企业的重要活动和里程碑事件...</p>
+                    <div class="archive-card-footer">
+                        <button class="archive-read-btn">阅读更多 →</button>
+                    </div>
+                </div>
+
+                <!-- 动态卡片 5 -->
+                <div class="archive-card" data-aos="fade-up" data-aos-delay="150">
+                    <div class="archive-card-header">
+                        <span class="archive-date">2024-07-10</span>
+                        <span class="archive-badge">新闻</span>
+                    </div>
+                    <h3 class="archive-card-title">企业动态标题四</h3>
+                    <p class="archive-card-desc">这里是动态内容的简要描述，展示企业的重要活动和里程碑事件...</p>
+                    <div class="archive-card-footer">
+                        <button class="archive-read-btn">阅读更多 →</button>
+                    </div>
+                </div>
+
+                <!-- 动态卡片 6 -->
+                <div class="archive-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="archive-card-header">
+                        <span class="archive-date">2024-08-20</span>
+                        <span class="archive-badge">公告</span>
+                    </div>
+                    <h3 class="archive-card-title">企业动态标题三</h3>
+                    <p class="archive-card-desc">这里是动态内容的简要描述，展示企业的重要活动和里程碑事件...</p>
+                    <div class="archive-card-footer">
+                        <button class="archive-read-btn">阅读更多 →</button>
+                    </div>
+                </div>
+
+                <!-- 动态卡片 7 -->
+                <div class="archive-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="archive-card-header">
+                        <span class="archive-date">2024-02-15</span>
+                        <span class="archive-badge">活动</span>
+                    </div>
+                    <h3 class="archive-card-title">新年团建活动圆满结束</h3>
+                    <p class="archive-card-desc">公司全体员工参加的年度团建活动圆满落幕，大家在活动中增进了解，加深友谊...</p>
+                    <div class="archive-card-footer">
+                        <button class="archive-read-btn">阅读更多 →</button>
+                    </div>
+                </div>
+
+                <!-- 动态卡片 8 -->
+                <div class="archive-card" data-aos="fade-up" data-aos-delay="150">
+                    <div class="archive-card-header">
+                        <span class="archive-date">2024-01-20</span>
+                        <span class="archive-badge">新闻</span>
+                    </div>
+                    <h3 class="archive-card-title">获得年度最佳AI创新企业奖</h3>
+                    <p class="archive-card-desc">在2023年度AI行业评选中，我们荣获"最佳AI创新企业"奖项，这是对团队的肯定...</p>
+                    <div class="archive-card-footer">
+                        <button class="archive-read-btn">阅读更多 →</button>
+                    </div>
+                </div>
+
+                <!-- 动态卡片 9 -->
+                <div class="archive-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="archive-card-header">
+                        <span class="archive-date">2023-12-10</span>
+                        <span class="archive-badge">公告</span>
+                    </div>
+                    <h3 class="archive-card-title">完成B轮融资</h3>
+                    <p class="archive-card-desc">公司顺利完成B轮融资，将继续加大在AI技术研发和人才培养方面的投入...</p>
+                    <div class="archive-card-footer">
+                        <button class="archive-read-btn">阅读更多 →</button>
+                    </div>
+                </div>
+
+                <!-- 动态卡片 10 -->
+                <div class="archive-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="archive-card-header">
+                        <span class="archive-date">2023-11-05</span>
+                        <span class="archive-badge">活动</span>
+                    </div>
+                    <h3 class="archive-card-title">首届AI开发者大会成功举办</h3>
+                    <p class="archive-card-desc">公司主办的首届AI开发者大会吸引了超过500位行业精英参与，共同探讨AI未来...</p>
+                    <div class="archive-card-footer">
+                        <button class="archive-read-btn">阅读更多 →</button>
+                    </div>
+                </div>
+
+                <!-- 动态卡片 11 -->
+                <div class="archive-card" data-aos="fade-up" data-aos-delay="150">
+                    <div class="archive-card-header">
+                        <span class="archive-date">2023-10-18</span>
+                        <span class="archive-badge">新闻</span>
+                    </div>
+                    <h3 class="archive-card-title">推出AI助手3.0版本</h3>
+                    <p class="archive-card-desc">经过半年的研发，AI助手3.0正式上线，新增多项智能功能，用户体验大幅提升...</p>
+                    <div class="archive-card-footer">
+                        <button class="archive-read-btn">阅读更多 →</button>
+                    </div>
+                </div>
+
+                <!-- 动态卡片 12 -->
+                <div class="archive-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="archive-card-header">
+                        <span class="archive-date">2023-09-25</span>
+                        <span class="archive-badge">公告</span>
+                    </div>
+                    <h3 class="archive-card-title">与多家知名企业达成战略合作</h3>
+                    <p class="archive-card-desc">本月我们与多家500强企业签署战略合作协议，共同推动AI技术在各行业的应用...</p>
+                    <div class="archive-card-footer">
+                        <button class="archive-read-btn">阅读更多 →</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 加载更多按钮 -->
+            <div class="archive-load-more" data-aos="fade-up">
+                <button class="btn btn-primary load-more-btn">加载更多</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>支点联动</h3>
+                    <p>AI赋能未来，创业成就梦想</p>
+                </div>
+                <div class="footer-section">
+                    <h4>快速链接</h4>
+                    <ul>
+                        <li><a href="about.html">关于我们</a></li>
+                        <li><a href="services.html">服务项目</a></li>
+                        <li><a href="training.html">人才培训</a></li>
+                        <li><a href="contact.html">联系我们</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>联系方式</h4>
+                    <p>邮箱: info@zhidianliantong.com</p>
+                    <p>电话: 400-123-4567</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 支点联动. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+

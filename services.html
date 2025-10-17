@@ -1,0 +1,576 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>服务项目 - 支点联动</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="services-page-new">
+    <!-- 页面切换加载动画 -->
+    <div class="page-transition-overlay" id="pageTransition">
+        <div class="transition-content transition-type-1">
+            <h2 class="transition-logo">支点联动</h2>
+        </div>
+        <div class="transition-content transition-type-2">
+            <div class="planet-system">
+                <div class="tech-planet">
+                    <div class="planet-ring"></div>
+                    <div class="planet-core">AI</div>
+                </div>
+                <div class="planet-dot dot-1"></div>
+                <div class="planet-dot dot-2"></div>
+                <div class="planet-dot dot-3"></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2 class="logo-text">支点联动</h2>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">首页</a>
+                </li>
+                <li class="nav-item has-dropdown">
+                    <a href="#" class="nav-link" onclick="event.preventDefault()">
+                        关于我们
+                        <span class="dropdown-arrow">▼</span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="about.html">企业简介</a></li>
+                        <li><a href="about.html#news">企业动态</a></li>
+                        <li><a href="about.html#history">发展历程</a></li>
+                        <li><a href="about.html#team">团队成员</a></li>
+                        <li><a href="about.html#culture">企业文化</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item has-dropdown">
+                    <a href="services.html" class="nav-link active">
+                        服务项目
+                        <span class="dropdown-arrow">▼</span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#training">人才培训</a></li>
+                        <li><a href="#deployment">私有部署</a></li>
+                        <li><a href="#production">内容产出</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="enterprise.html" class="nav-link">服务案例</a>
+                </li>
+                <li class="nav-item">
+                    <a href="contact.html" class="nav-link">联系我们</a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 服务页面主体 -->
+    <div class="services-wrapper">
+        
+        <!-- 左侧：科技星球 + 三个服务节点 -->
+        <div class="planet-area">
+            <!-- 半个科技星球 -->
+            <div class="tech-sphere">
+                <div class="sphere-core"></div>
+                <div class="sphere-grid"></div>
+                <div class="sphere-particles"></div>
+            </div>
+
+            <!-- 三个服务节点（在圆弧上） -->
+            <div class="service-nodes-container">
+                <button class="service-node-btn active" data-service="training">
+                    <div class="node-circle">
+                        <svg class="node-icon-svg" viewBox="0 0 24 24">
+                            <path fill="currentColor" d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/>
+                        </svg>
+                        <span class="node-text">人才培训</span>
+                    </div>
+                </button>
+
+                <button class="service-node-btn" data-service="deployment">
+                    <div class="node-circle">
+                        <svg class="node-icon-svg" viewBox="0 0 24 24">
+                            <path fill="currentColor" d="M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/>
+                        </svg>
+                        <span class="node-text">私有部署</span>
+                    </div>
+                </button>
+
+                <button class="service-node-btn" data-service="production">
+                    <div class="node-circle">
+                        <svg class="node-icon-svg" viewBox="0 0 24 24">
+                            <path fill="currentColor" d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/>
+                        </svg>
+                        <span class="node-text">内容产出</span>
+                </div>
+                </button>
+            </div>
+        </div>
+
+        <!-- 右侧：服务详情内容 -->
+        <div class="content-area">
+            
+            <!-- 人才培训 -->
+            <div class="service-content active" data-service="training">
+                <div class="content-header">
+                    <span class="content-tag">TRAINING</span>
+                    <h2 class="content-title">人才培训</h2>
+                    <p class="content-subtitle">培养AI时代的核心竞争力</p>
+                </div>
+                
+                <div class="content-body">
+                    <p class="content-intro">为企业和个人提供系统化的AI技能培训，从基础理论到实战应用，全方位提升AI素养和应用能力。</p>
+                    
+                    <div class="features-list">
+                        <div class="feature-item-new">
+                            <div class="feature-icon-new">
+                                <svg viewBox="0 0 24 24" width="24" height="24">
+                                    <path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                                </svg>
+                            </div>
+                            <div class="feature-text-new">
+                                <h4>定制化课程</h4>
+                                <p>根据企业需求量身定制培训方案</p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-item-new">
+                            <div class="feature-icon-new">
+                                <svg viewBox="0 0 24 24" width="24" height="24">
+                                    <path fill="currentColor" d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+                                </svg>
+                            </div>
+                            <div class="feature-text-new">
+                                <h4>实战导师</h4>
+                                <p>行业专家亲自授课，项目实战经验丰富</p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-item-new">
+                            <div class="feature-icon-new">
+                                <svg viewBox="0 0 24 24" width="24" height="24">
+                                    <path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                                </svg>
+                            </div>
+                            <div class="feature-text-new">
+                                <h4>权威认证</h4>
+                                <p>完成培训后颁发专业认证证书</p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-item-new">
+                            <div class="feature-icon-new">
+                                <svg viewBox="0 0 24 24" width="24" height="24">
+                                    <path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+                                </svg>
+                            </div>
+                            <div class="feature-text-new">
+                                <h4>持续支持</h4>
+                                <p>培训后提供持续的技术支持与答疑</p>
+                                        </div>
+                                    </div>
+                                        </div>
+
+                    <div class="stats-row">
+                        <div class="stat-item-new">
+                            <div class="stat-num">5000+</div>
+                            <div class="stat-label-new">培训学员</div>
+                                    </div>
+                        <div class="stat-item-new">
+                            <div class="stat-num">98%</div>
+                            <div class="stat-label-new">满意度</div>
+                                        </div>
+                        <div class="stat-item-new">
+                            <div class="stat-num">200+</div>
+                            <div class="stat-label-new">企业客户</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+            <!-- 私有部署 -->
+            <div class="service-content" data-service="deployment">
+                <div class="content-header">
+                    <span class="content-tag">DEPLOYMENT</span>
+                    <h2 class="content-title">私有部署</h2>
+                    <p class="content-subtitle">数据安全与性能的完美平衡</p>
+                </div>
+
+                <div class="content-body">
+                    <p class="content-intro">为企业提供AI模型的私有化部署服务，确保数据安全与业务连续性，满足企业对数据隐私和性能的双重要求。</p>
+                    
+                                <div class="features-list">
+                        <div class="feature-item-new">
+                            <div class="feature-icon-new">
+                                <svg viewBox="0 0 24 24" width="24" height="24">
+                                    <path fill="currentColor" d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+                                </svg>
+                                    </div>
+                            <div class="feature-text-new">
+                                <h4>数据安全</h4>
+                                <p>企业数据完全私有，符合合规要求</p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-item-new">
+                            <div class="feature-icon-new">
+                                <svg viewBox="0 0 24 24" width="24" height="24">
+                                    <path fill="currentColor" d="M13 2.05v3.03c3.39.49 6 3.39 6 6.92 0 .9-.18 1.75-.48 2.54l2.6 1.53c.56-1.24.88-2.62.88-4.07 0-5.18-3.95-9.45-9-9.95zM12 19c-3.87 0-7-3.13-7-7 0-3.53 2.61-6.43 6-6.92V2.05c-5.06.5-9 4.76-9 9.95 0 5.52 4.47 10 9.99 10 3.31 0 6.24-1.61 8.06-4.09l-2.6-1.53C16.17 17.98 14.21 19 12 19z"/>
+                                </svg>
+                            </div>
+                            <div class="feature-text-new">
+                                <h4>高性能</h4>
+                                <p>本地部署，响应速度快，性能稳定</p>
+                        </div>
+                    </div>
+
+                        <div class="feature-item-new">
+                            <div class="feature-icon-new">
+                                <svg viewBox="0 0 24 24" width="24" height="24">
+                                    <path fill="currentColor" d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/>
+                                </svg>
+                            </div>
+                            <div class="feature-text-new">
+                                <h4>灵活定制</h4>
+                                <p>根据业务需求自由调整和优化模型</p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-item-new">
+                            <div class="feature-icon-new">
+                                <svg viewBox="0 0 24 24" width="24" height="24">
+                                    <path fill="currentColor" d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+                                </svg>
+                        </div>
+                            <div class="feature-text-new">
+                                <h4>全程支持</h4>
+                                <p>从部署到运维提供全生命周期服务</p>
+                                        </div>
+                                    </div>
+                                        </div>
+
+                    <div class="stats-row">
+                        <div class="stat-item-new">
+                            <div class="stat-num">100+</div>
+                            <div class="stat-label-new">部署项目</div>
+                                    </div>
+                        <div class="stat-item-new">
+                            <div class="stat-num">99.9%</div>
+                            <div class="stat-label-new">可用性</div>
+                                        </div>
+                        <div class="stat-item-new">
+                            <div class="stat-num">24/7</div>
+                            <div class="stat-label-new">运维支持</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+            <!-- 内容产出 -->
+            <div class="service-content" data-service="production">
+                <div class="content-header">
+                    <span class="content-tag">PRODUCTION</span>
+                    <h2 class="content-title">内容产出</h2>
+                    <p class="content-subtitle">AI驱动的高效内容创作</p>
+                </div>
+
+                <div class="content-body">
+                    <p class="content-intro">利用AI技术为企业提供高质量的内容创作服务，从文案、图片到视频，全方位提升内容生产效率和质量。</p>
+                    
+                                <div class="features-list">
+                        <div class="feature-item-new">
+                            <div class="feature-icon-new">
+                                <svg viewBox="0 0 24 24" width="24" height="24">
+                                    <path fill="currentColor" d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94L14.4 2.81c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/>
+                                </svg>
+                                    </div>
+                            <div class="feature-text-new">
+                                <h4>智能生成</h4>
+                                <p>AI自动生成高质量文案、图片、视频</p>
+                                    </div>
+                                </div>
+
+                        <div class="feature-item-new">
+                            <div class="feature-icon-new">
+                                <svg viewBox="0 0 24 24" width="24" height="24">
+                                    <path fill="currentColor" d="M13 2.05v3.03c3.39.49 6 3.39 6 6.92 0 .9-.18 1.75-.48 2.54l2.6 1.53c.56-1.24.88-2.62.88-4.07 0-5.18-3.95-9.45-9-9.95zM12 19c-3.87 0-7-3.13-7-7 0-3.53 2.61-6.43 6-6.92V2.05c-5.06.5-9 4.76-9 9.95 0 5.52 4.47 10 9.99 10 3.31 0 6.24-1.61 8.06-4.09l-2.6-1.53C16.17 17.98 14.21 19 12 19z"/>
+                                </svg>
+                            </div>
+                            <div class="feature-text-new">
+                                <h4>效率提升</h4>
+                                <p>内容生产效率提升10倍以上</p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-item-new">
+                            <div class="feature-icon-new">
+                                <svg viewBox="0 0 24 24" width="24" height="24">
+                                    <path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                                </svg>
+                    </div>
+                            <div class="feature-text-new">
+                                <h4>品质保证</h4>
+                                <p>专业团队审核把关，确保内容质量</p>
+                        </div>
+                    </div>
+
+                        <div class="feature-item-new">
+                            <div class="feature-icon-new">
+                                <svg viewBox="0 0 24 24" width="24" height="24">
+                                    <path fill="currentColor" d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H3V5h18v14zM5 10h5v7H5z"/>
+                                </svg>
+                </div>
+                            <div class="feature-text-new">
+                                <h4>多样化</h4>
+                                <p>支持文字、图片、视频等多种形式</p>
+            </div>
+                        </div>
+                    </div>
+
+                    <div class="stats-row">
+                        <div class="stat-item-new">
+                            <div class="stat-num">10万+</div>
+                            <div class="stat-label-new">内容产出</div>
+                        </div>
+                        <div class="stat-item-new">
+                            <div class="stat-num">95%</div>
+                            <div class="stat-label-new">质量评分</div>
+                        </div>
+                        <div class="stat-item-new">
+                            <div class="stat-num">10x</div>
+                            <div class="stat-label-new">效率提升</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- 服务流程思维导图 -->
+    <section class="service-process-section">
+            <div class="container">
+            <div class="section-header-process">
+                <h2 class="section-title-process">服务流程</h2>
+                <p class="section-subtitle-process">完整高效的服务流程，确保项目成功交付</p>
+            </div>
+
+            <div class="mindmap-container">
+                <div class="mindmap-center">
+                    <div class="center-node">
+                        <div class="center-icon">
+                            <svg viewBox="0 0 24 24" width="48" height="48">
+                                <path fill="currentColor" d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z"/>
+                            </svg>
+                        </div>
+                        <h3>服务流程</h3>
+                    </div>
+                        </div>
+
+                <div class="mindmap-branches">
+                    <!-- 分支1：需求分析 -->
+                    <div class="branch branch-1">
+                        <div class="branch-line"></div>
+                        <div class="branch-node">
+                            <div class="node-number">01</div>
+                            <div class="node-icon-mindmap">
+                                <svg viewBox="0 0 24 24" width="32" height="32">
+                                    <path fill="currentColor" d="M9 11H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm2-7h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11z"/>
+                                </svg>
+                            </div>
+                            <h4>需求分析</h4>
+                            <p>深入了解客户需求<br/>制定解决方案</p>
+                        </div>
+                    </div>
+
+                    <!-- 分支2：方案设计 -->
+                    <div class="branch branch-2">
+                        <div class="branch-line"></div>
+                        <div class="branch-node">
+                            <div class="node-number">02</div>
+                            <div class="node-icon-mindmap">
+                                <svg viewBox="0 0 24 24" width="32" height="32">
+                                    <path fill="currentColor" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
+                                </svg>
+                            </div>
+                            <h4>方案设计</h4>
+                            <p>技术选型评估<br/>架构方案规划</p>
+                        </div>
+                    </div>
+
+                    <!-- 分支3：项目实施 -->
+                    <div class="branch branch-3">
+                        <div class="branch-line"></div>
+                        <div class="branch-node">
+                            <div class="node-number">03</div>
+                            <div class="node-icon-mindmap">
+                                <svg viewBox="0 0 24 24" width="32" height="32">
+                                    <path fill="currentColor" d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/>
+                                </svg>
+                        </div>
+                            <h4>项目实施</h4>
+                            <p>敏捷开发迭代<br/>质量严格把控</p>
+                        </div>
+                            </div>
+
+                    <!-- 分支4：测试验收 -->
+                    <div class="branch branch-4">
+                        <div class="branch-line"></div>
+                        <div class="branch-node">
+                            <div class="node-number">04</div>
+                            <div class="node-icon-mindmap">
+                                <svg viewBox="0 0 24 24" width="32" height="32">
+                                    <path fill="currentColor" d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                                </svg>
+                            </div>
+                            <h4>测试验收</h4>
+                            <p>全面功能测试<br/>客户验收确认</p>
+                        </div>
+                    </div>
+
+                    <!-- 分支5：上线部署 -->
+                    <div class="branch branch-5">
+                        <div class="branch-line"></div>
+                        <div class="branch-node">
+                            <div class="node-number">05</div>
+                            <div class="node-icon-mindmap">
+                                <svg viewBox="0 0 24 24" width="32" height="32">
+                                    <path fill="currentColor" d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/>
+                                </svg>
+                        </div>
+                            <h4>上线部署</h4>
+                            <p>生产环境部署<br/>平稳上线运行</p>
+                        </div>
+                            </div>
+
+                    <!-- 分支6：持续支持 -->
+                    <div class="branch branch-6">
+                        <div class="branch-line"></div>
+                        <div class="branch-node">
+                            <div class="node-number">06</div>
+                            <div class="node-icon-mindmap">
+                                <svg viewBox="0 0 24 24" width="32" height="32">
+                                    <path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                                </svg>
+                            </div>
+                            <h4>持续支持</h4>
+                            <p>技术运维保障<br/>迭代优化升级</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA按钮 -->
+            <div class="process-cta">
+                <a href="enterprise.html" class="cta-button-process">
+                    <span>查看成功案例</span>
+                    <svg viewBox="0 0 24 24" width="20" height="20">
+                        <path fill="currentColor" d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
+                    </svg>
+                </a>
+                </div>
+            </div>
+        </section>
+
+    <!-- 底部导航 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>支点联动</h3>
+                    <p>智见未来  联动万象</p>
+                </div>
+                <div class="footer-section">
+                    <h4>快速链接</h4>
+                    <ul>
+                        <li><a href="about.html">关于我们</a></li>
+                        <li><a href="services.html">服务项目</a></li>
+                        <li><a href="training.html">人才培训</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>联系方式</h4>
+                    <p>电话：400-123-4567</p>
+                    <p>邮箱：info@zhidianliandong.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 支点联动科技有限公司. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // 服务节点切换
+        const nodeBtns = document.querySelectorAll('.service-node-btn');
+        const serviceContents = document.querySelectorAll('.service-content');
+        let isAnimating = false;
+
+        nodeBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                // 防止动画期间重复点击
+                if (isAnimating) return;
+                
+                const service = this.dataset.service;
+                const targetContent = document.querySelector(`.service-content[data-service="${service}"]`);
+                
+                // 如果点击的是当前激活的按钮，不做任何操作
+                if (this.classList.contains('active')) return;
+                
+                isAnimating = true;
+                
+                // 找到当前激活的内容
+                const currentContent = document.querySelector('.service-content.active');
+                
+                if (currentContent) {
+                    // 添加退出动画
+                    currentContent.classList.add('exiting');
+                    currentContent.classList.remove('active');
+                    
+                    // 等待退出动画完成后再显示新内容（缩短到150ms提升响应速度）
+                    setTimeout(() => {
+                        currentContent.classList.remove('exiting');
+                        
+                        // 更新按钮状态
+                        nodeBtns.forEach(b => b.classList.remove('active'));
+                        this.classList.add('active');
+                        
+                        // 显示新内容
+                        if (targetContent) {
+                            targetContent.classList.add('active');
+                        }
+                        
+                        // 动画完成后再允许点击
+                        setTimeout(() => {
+                            isAnimating = false;
+                        }, 700);
+                    }, 150);
+                } else {
+                    // 如果没有当前内容（首次加载），直接显示
+                    nodeBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    if (targetContent) {
+                        targetContent.classList.add('active');
+                    }
+                    
+                    setTimeout(() => {
+                        isAnimating = false;
+                    }, 800);
+                }
+            });
+        });
+    </script>
+</body>
+</html> 
